@@ -1,0 +1,7 @@
+The Flow Input node receives the customer's message and passes it to the Classifier. The Classifier identifies the request as BUG_REPORT, PLATFORM_QUESTION, or OTHER, and sends the classification to the Condition node. The Condition node routes the request to the appropriate handler:
+
+BUG_REPORT -> Lambda function -> Bug Report Output. The Lambda invokes the AgentCore Harness, which handles the bug-report conversation and creates the ticket.
+PLATFORM_QUESTION -> Platform Question Prompt/LLM -> Platform Question Output. The LLM answers the customer's question using the platform FAQ.
+OTHER -> Other Prompt/LLM -> Other Output. The LLM provides the appropriate response and redirects the customer to human support.
+
+Each branch has its own Flow Output node that returns the final response to the customer.
